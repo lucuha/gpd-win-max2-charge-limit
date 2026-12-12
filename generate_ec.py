@@ -8,6 +8,8 @@ from candidate import BASE, changes, digest, overlay, read
 
 NAME = 'AHN28S_EC_V00.10'
 DEFAULT = 75
+MIN_RESUME = 40
+MAX_RESUME = 79
 
 def check(original, patched, value):
     """Verify exact allowlist, reversibility, and unchanged identification/trailer."""
@@ -29,7 +31,9 @@ def check(original, patched, value):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('source', type=Path, help='Unmodified GPD BIOS ZIP v0.21 or the EC bin inside it')
-    p.add_argument('--resume', type=int, default=DEFAULT, choices=range(70,80), metavar='70..79')
+    p.add_argument('--resume', type=int, default=DEFAULT, choices=range(MIN_RESUME, MAX_RESUME + 1),
+                   metavar=f'{MIN_RESUME}..{MAX_RESUME}',
+                   help='Restart charging at or below this percentage (default: %(default)s)')
     p.add_argument('--out', type=Path, help='New .bin file (never overwrites)')
     p.add_argument('--experimental', action='store_true', help='Acknowledge boot/recovery and on-device tests are unverified')
     a = p.parse_args()
