@@ -1,0 +1,6 @@
+/*.bin
+/*.rom
+/*.efi
+/*.zip
+__pycache__/
+*.pyc

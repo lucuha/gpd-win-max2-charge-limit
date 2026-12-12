@@ -1,0 +1,39 @@
+{
+  "status": "OFFLINE EXPERIMENT ONLY. NOT VALIDATED FOR FLASHING.",
+  "source_sha256": "3b7f907984b8e23cb455d4c85401fb946b52fa888e84a50861516363515f647b",
+  "stop_percent": 80,
+  "resume_percent": 75,
+  "overlay_ram_sha256": "102e4c5bd96eb76303ea1ee9e63cc0346eaed1063d252107ef3fb30928b9dbef",
+  "changes": [
+    {
+      "file_offset": "0xb92a",
+      "original": "900316",
+      "simulation": "02d800"
+    },
+    {
+      "file_offset": "0xd2d0",
+      "original": "e4a3f0",
+      "simulation": "02da00"
+    },
+    {
+      "file_offset": "0xc85f",
+      "original": "900200",
+      "simulation": "02dc00"
+    },
+    {
+      "file_offset": "0xd800",
+      "original": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "simulation": "ef6412600302d912900314e06414600302d912900316e06405600302d912900317e06484600302d91290049be06404600302d91290050ee06400600302d91290050fe030e70302d91220e60302d87620e50302d87630e40302d91230e30302d91220e20302d87630e10302d91220e00302d87602d91230e70302d8f220e60302d8a930e50302d8f220e40302d8a930e30302d8f230e20302d8f230e10302d8f230e00302d8f202d8f230e70302d8dc20e60302d8ea30e50302d8dc30e40302d8dc20e30302d8ea20e20302d8ea30e10302d8dc30e00302d8dc02d8dc9006d8e064a5600302d91202d8f89006d8e4f002d9129006d874a5f090031612bcb4e4901c16f006e61870010678b712bcc0e402b94e744d90031602b92d"
+    },
+    {
+      "file_offset": "0xda00",
+      "original": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "simulation": "909400e06414600302dae190049be06404600302dae190050ee06400600302dae190050fe030e70302dae120e60302da5820e50302da5830e40302dae130e30302dae120e20302da5830e10302dae120e00302da5802dae130e70302dad420e60302da8b30e50302dad420e40302da8b30e30302dad430e20302dad430e10302dad430e00302dad402dad430e70302dabe20e60302dacc30e50302dabe30e40302dabe20e30302dacc20e20302dacc30e10302dabe30e00302dabe02dabe9006d8e064a5600302dae102dada9006d8e4f002dae19006d874a5f0909401e4f0a3f09006c9e4a3f002d2d3"
+    },
+    {
+      "file_offset": "0xdc00",
+      "original": "ffffffffffffffffffffffffff",
+      "simulation": "9006d874a5f0e490020002c862"
+    }
+  ]
+}
