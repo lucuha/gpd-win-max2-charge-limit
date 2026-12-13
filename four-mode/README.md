@@ -41,7 +41,7 @@ invalid SOC leave stock command semantics unchanged. Hysteresis state is
 volatile; after the cold-start hook it begins on the inhibited side.
 The simulation does not emit a firmware image or modify any equipment.
 
-**Do not flash or infer field readiness.** An in-range but stale/falsely
+**Offline tests do not establish field readiness.** An in-range but stale/falsely
 reported SOC, ownership of EC state RAM, periodic reload on reboot,
 Modern Standby and batteries at different temperatures require validation.
 The patch cannot force a restart if stock firmware forbids charging.
@@ -65,7 +65,21 @@ SHA-256: 0a4db8429d1a6a23bd41ea05490f2b0ce57df66020403adbf557c168cfd6d1fe
 初期化フックの単体テストを通過。純正や生成済みファームウェアは同梱していません。
 
 **出力は書き込み可能と確認された製品用ファームウェアではありません。**
-100%まで充電した際に提示されたファイルは純正ECと一致しました。
-実験版が実機で充電を止められることの確認にはなっていません。
+70% Modeで100%に達した試行では、USBの自動処理は純正BIOS用でした。
+USBのECファイルは4モード版と照合済みですが、その自動処理では読み込まれないため、実験版の実機評価にはなりません。
 アップデーターの受理、実機でのモード反映、充電停止、復旧を確認するまで
 日常使用機に書き込まないでください。
+
+## USB起動からEC専用の更新を行う場合（実験用）
+
+**この手順で確認したのは、対象USBのスクリプト、ファイルのハッシュ、EFI Shellでのファイル一覧までです。実機での書き込み完了・充電停止・復旧は未確認です。起動不能時の復旧手段がない日常使用機には書き込まないでください。**
+
+- 純正USBの `startup.nsh` は `Flash.nsh` を呼び、純正のBIOS ROMを指定して再起動します。ECの `.bin` を置き換えてUSBから起動するだけでは、実験版は適用されません。
+- EC専用スクリプトは `Max2-370_Release_Bios_V0.21\EC_V00.10\FEC64.NSH`。このフォルダにある `ifu.efi` と `AHN28S_EC_V00.10.bin` を使います。Windowsの `WinFlash.bat` もEC専用ではありません。
+
+1. 純正ZIPと純正ECを別に保管します。検証用USB上では、生成した4モード版のコピーを上記フォルダの `AHN28S_EC_V00.10.bin` として用意し、置き換え後のファイルを `Get-FileHash -Algorithm SHA256` で確認します。上記の出力SHA-256と違う場合は中止します。
+2. ACを接続し、USBからEFI Shellを起動します。カウントダウン中に画面の指示に従って Esc を押し、`startup.nsh` の自動実行を止めます。止められない場合は再試行せず中止します。
+3. マッピング一覧で `USB(...)` と表示されたUSBの `fsN:` を選びます。番号は起動ごとに変わる場合があります。たとえば、今回確認した画面では `fs4:` でした。次に `cd \Max2-370_Release_Bios_V0.21\EC_V00.10`、`ls` の順に入力し、`FEC64.NSH`、`ifu.efi`、`AHN28S_EC_V00.10.bin` の3つを確認します。ここまでは書き込みません。
+4. 実験として書き込む場合のみ、そのフォルダで `FEC64.NSH` を実行します。実行中は電源やUSBを抜かないでください。拒否やエラーが出たら画面を記録し、強制実行や再試行はしません。 `startup.nsh` や `Flash.nsh` を代わりに実行しないでください。
+
+純正と実験版はバージョン表示が同じ `EC 0.10` です。再起動やバージョン表示だけでは、実験版が書き込まれた証拠にはなりません。
