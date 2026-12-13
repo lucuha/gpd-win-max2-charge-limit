@@ -1,0 +1,8 @@
+Tokens {1062: 'Battery Charging Mode', 1063: 'Max charging Percentage', 1065: '70% Mode', 1066: '80% Mode', 1067: '85% Mode', 1068: '90% Mode'}
+OneOf offset 0x1a587 help 1063 QID 0xc varstore 0xf101 offset 0xa3
+0x1a598 0x9 09 07 28 04 30 00 00 Disable
+0x1a59f 0x9 09 07 29 04 00 00 08 70% Mode
+0x1a5a6 0x9 09 07 2a 04 00 00 04 80% Mode
+0x1a5ad 0x9 09 07 2b 04 00 00 02 85% Mode
+0x1a5b4 0x9 09 07 2c 04 00 00 01 90% Mode
+0x1a5bb 0x29 29 02 

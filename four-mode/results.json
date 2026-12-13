@@ -1,0 +1,30 @@
+{
+  "non_current_tests": 156,
+  "cold_start_test": true,
+  "stock_sha256": "3b7f907984b8e23cb455d4c85401fb946b52fa888e84a50861516363515f647b",
+  "mode_to_stop_resume": {
+    "1": [
+      90,
+      85
+    ],
+    "2": [
+      85,
+      80
+    ],
+    "4": [
+      80,
+      75
+    ],
+    "8": [
+      70,
+      65
+    ]
+  },
+  "instruction_cases": 49632,
+  "in_memory_region_sizes": [
+    810,
+    762
+  ],
+  "device_access": false,
+  "builds_flash_artifact": false
+}
