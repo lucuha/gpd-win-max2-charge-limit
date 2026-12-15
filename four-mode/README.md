@@ -1,9 +1,9 @@
 # GPD WIN Max 2 2025 HX 370 (G1619-05): linked charge hysteresis
 
-BIOS v0.21 already offers the following values. No new BIOS menu, NVRAM
-write tool, updater changes, or modified image is included.
+BIOS v0.21 already offers the following values. This is the standard variant of this repository, not a vendor release. No new BIOS menu, NVRAM
+write tool, updater changes, or modified image is included. The owner confirmed that charging behavior follows the BIOS selection on one target unit; the table below specifies intended thresholds, not a claim that every row or power-state combination was exercised.
 
-| Stock BIOS option | Raw Setup mode | Stop in prototype | Resume in prototype |
+| Stock BIOS option | Raw Setup mode | Stop  | Resume  |
 |---|---:|---:|---:|
 | Disable | 0 | Stock | Stock |
 | 70% Mode | 8 | ≥70% | ≤65% |
@@ -11,7 +11,7 @@ write tool, updater changes, or modified image is included.
 | 85% Mode | 2 | ≥85% | ≤80% |
 | 90% Mode | 1 | ≥90% | ≤85% |
 
-This prototype uses the existing mode value rather than exposing an
+This variant uses the existing mode value rather than exposing an
 arbitrary new BIOS percentage. It only suppresses the charge-current request;
 when the gate opens, original EC charging permission and current still apply.
 
@@ -47,9 +47,9 @@ Modern Standby and batteries at different temperatures require validation.
 The patch cannot force a restart if stock firmware forbids charging.
 No claim is made for updater acceptance, recovery, or hardware safety.
 
-## 実験用バイナリの生成（実機未検証）
+## BIOS連動版のバイナリ生成
 
-上の linked_policy.py は検証のみです。以下は原本とテストを照合したうえで、
+上の linked_policy.py は検証のみです。既存ジェネレーターのオプション名と出力名は互換性のため変更していません。以下は原本とテストを照合したうえで、
 コマンドを実行したフォルダにEC候補を新規作成します。原本ZIPは変更しません。BIOSのROMやアップデーターは変更しません。
 対象は WIN Max 2 (2025) HX 370 / G1619-05 / BIOS v0.21 / EC 0.10 のみ。
 
@@ -64,15 +64,14 @@ SHA-256: 0a4db8429d1a6a23bd41ea05490f2b0ce57df66020403adbf557c168cfd6d1fe
 既存出力は上書きしません。49,632件の充電経路テスト、156件の非対象経路テスト、
 初期化フックの単体テストを通過。純正や生成済みファームウェアは同梱していません。
 
-**出力は書き込み可能と確認された製品用ファームウェアではありません。**
+**本プロジェクトの標準版であり、メーカー認定のファームウェアではありません。**
 70% Modeで100%に達した試行では、USBの自動処理は純正BIOS用でした。
 USBのECファイルは4モード版と照合済みですが、その自動処理では読み込まれないため、実験版の実機評価にはなりません。
-アップデーターの受理、実機でのモード反映、充電停止、復旧を確認するまで
-日常使用機に書き込まないでください。
+以前の試行とは別に、対象実機1台でBIOS設定との連動動作が利用者から報告されています。復旧手順、長期運用、スリープ中を含む全条件は未検証です。
 
-## USB起動からEC専用の更新を行う場合（実験用）
+## USB起動からEC専用の更新を行う場合
 
-**この手順で確認したのは、対象USBのスクリプト、ファイルのハッシュ、EFI Shellでのファイル一覧までです。実機での書き込み完了・充電停止・復旧は未確認です。起動不能時の復旧手段がない日常使用機には書き込まないでください。**
+**この手順の独立検証は、対象USBのスクリプト、ファイルのハッシュ、EFI Shellでのファイル一覧までです。利用者の動作報告とは別で、ここでは復旧まで確認していません。起動不能時の復旧手段がない日常使用機には書き込まないでください。**
 
 - 純正USBの `startup.nsh` は `Flash.nsh` を呼び、純正のBIOS ROMを指定して再起動します。ECの `.bin` を置き換えてUSBから起動するだけでは、実験版は適用されません。
 - EC専用スクリプトは `Max2-370_Release_Bios_V0.21\EC_V00.10\FEC64.NSH`。このフォルダにある `ifu.efi` と `AHN28S_EC_V00.10.bin` を使います。Windowsの `WinFlash.bat` もEC専用ではありません。
